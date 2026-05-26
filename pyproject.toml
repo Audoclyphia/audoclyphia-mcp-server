@@ -1,0 +1,35 @@
+[project]
+name = "audoclyphia-mcp-server"
+version = "0.1.0"
+description = "MCP Server for the Audoclyphia Knowledge Graph"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp[cli]>=1.0.0",
+    "neo4j>=5.14.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.5.0",
+    "starlette>=0.30.0",
+    "uvicorn>=0.25.0",
+    "httpx>=0.25.0",
+    "cachetools>=5.3.0",
+    "fastapi>=0.100.0",
+    "pyjwt>=2.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.1.0",
+]
+
+[tool.ruff]
+line-length = 88
+select = ["E", "F", "I", "N", "W"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "--cov=src --cov-report=term-missing"
