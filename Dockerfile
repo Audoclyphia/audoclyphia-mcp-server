@@ -15,6 +15,8 @@ RUN uv pip install --system --no-cache .
 # Copy application source code
 COPY src/ ./src/
 
+ENV PYTHONPATH=/app/src
+
 EXPOSE 8000
 
 # Default command runs the SSE transport
